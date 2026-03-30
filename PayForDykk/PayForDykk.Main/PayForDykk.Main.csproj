@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!-- 通用的游戏DLL引用 -->
+    <ItemGroup>
+        <!-- Harmony (Mod核心库) -->
+        <Reference Include="0Harmony">
+            <HintPath>$(Sts2LibPath)0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <!-- 游戏主程序集 -->
+        <Reference Include="sts2">
+            <HintPath>$(Sts2LibPath)sts2.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <!-- GodotSharp -->
+        <Reference Include="GodotSharp">
+            <HintPath>$(Sts2LibPath)/GodotSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <!-- BaseLib基础库 -->
+        <Reference Include="BaseLib">
+            <HintPath>$(ModsPath)/BaseLib/BaseLib.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+</Project>

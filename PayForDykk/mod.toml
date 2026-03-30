@@ -1,0 +1,12 @@
+# mod.toml
+id = "PayForDykk"
+name = "PayForDykk Mod"
+author = "Creeper_of_Fire"
+version = "0.0.1"
+description = "PayForDykk 模组"
+affects_gameplay = true
+
+# 依赖项
+dependencies = [
+    "BaseLib",
+]
