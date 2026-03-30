@@ -25,4 +25,7 @@
             <Private>false</Private>
         </Reference>
     </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="QRCoder" />
+    </ItemGroup>
 </Project>

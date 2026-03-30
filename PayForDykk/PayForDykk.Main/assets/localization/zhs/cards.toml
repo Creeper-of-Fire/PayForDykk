@@ -1,0 +1,4 @@
+[YOU_SHOULD_PAY_FOR_DYKK]
+title = "为我付款"
+description = "在你的回合结束时，如果这张牌在你的手牌中，[sine]需扫码付款20元作为[gold]打赏[/gold][/sine]，方可结束回合。"
+flavor = "[sine][red]你是学生？可我是畜生。[/red][/sine]"
