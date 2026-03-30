@@ -151,9 +151,6 @@ def build_mod_pack(mod_toml, output_pck, dll_path=None, pck_src=None,
             print(f"错误: mod.toml 缺少必需字段: {field}", file=sys.stderr)
             sys.exit(1)
 
-    # 生成 mod JSON
-    mod_json_path = generate_mod_json(project_name, output_pck.parent, toml_data)
-
     # 打包 PCK（仅当有源目录时）
     if pck_src_path:
         print(f"正在打包 PCK: {output_pck.name}")
@@ -179,6 +176,9 @@ def build_mod_pack(mod_toml, output_pck, dll_path=None, pck_src=None,
 
         print("-" * 50)
         print(f"PCK打包成功: {output_pck}")
+
+    # 生成 mod JSON
+    mod_json_path = generate_mod_json(project_name, output_pck.parent, toml_data)
 
     # 复制到游戏目录
     if copy_to_game and game_dir:

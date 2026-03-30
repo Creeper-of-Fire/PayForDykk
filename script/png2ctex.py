@@ -14,7 +14,7 @@ class CtexConverter:
     """PNG到.ctex转换器"""
 
     # GST2头部结构 (56字节)
-    HEADER_FORMAT = '<4s' + 'I' * 13  # 小端序，14个字段
+    HEADER_FORMAT = '<4s' + 'I' * 4 + 'i' + 'I' * 8  # 小端序，14个字段
     MAGIC = b'GST2'
     VERSION = 1
     FLAGS = 0x0D000000  # lossless, no mipmaps
@@ -58,20 +58,22 @@ class CtexConverter:
         #           data_format(4), packed_dims(4), reserved4(4), image_format(4), data_size(4)
         packed_dims = (height << 16) | width
 
+        print(f"size:{len(webp_data)}")
+
         header = struct.pack(
             cls.HEADER_FORMAT,
-            cls.MAGIC,           # 1
-            cls.VERSION,         # 2
-            width,               # 3
-            height,              # 4
-            cls.FLAGS,           # 5
-            cls.LIMITER,         # 6
-            0, 0, 0,             # 7, 8, 9 (三个保留)
-            cls.DATA_FORMAT,     # 10
-            packed_dims,         # 11
-            0,                   # 12 (保留)
-            cls.IMAGE_FORMAT,    # 13
-            len(webp_data)       # 14 (WebP数据大小)
+            cls.MAGIC,  # 1
+            cls.VERSION,  # 2
+            width,  # 3
+            height,  # 4
+            cls.FLAGS,  # 5
+            cls.LIMITER,  # 6
+            0, 0, 0,  # 7, 8, 9 (三个保留)
+            cls.DATA_FORMAT,  # 10
+            packed_dims,  # 11
+            0,  # 12 (保留)
+            cls.IMAGE_FORMAT,  # 13
+            len(webp_data)  # 14 (WebP数据大小)
         )
 
         # 验证头部长度

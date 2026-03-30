@@ -6,7 +6,9 @@
   </PropertyGroup>
   <!-- 在这里集中定义所有包的版本 -->
   <ItemGroup>
+    <PackageVersion Include="EmbedIO" Version="3.5.2" />
     <PackageVersion Include="JetBrains.Annotations" Version="2025.2.4" />
     <PackageVersion Include="ILRepack" Version="2.0.44" />
+    <PackageVersion Include="QRCoder" Version="1.7.0" />
   </ItemGroup>
 </Project>

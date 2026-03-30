@@ -7,6 +7,9 @@
         <!-- 目标框架版本 -->
         <TargetFramework>net9.0</TargetFramework>
 
+        <!-- 制拷贝 NuGet 依赖到输出目录 -->
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
         <!-- 启用 C# 的预览功能 -->
         <LangVersion>preview</LangVersion>
 
